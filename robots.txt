@@ -1,2 +1,16 @@
+# Vista previa del link en LinkedIn, WhatsApp y otras redes
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# Buscadores: fuera (la página además lleva noindex)
 User-agent: *
 Disallow: /
