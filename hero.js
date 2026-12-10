@@ -19,7 +19,7 @@
   const TXT = [
     n => `Antes: ${n} incidentes abiertos detienen la operación`,
     n => n ? `Ordeno: controles y procesos, incidentes: ${n}` : `Ordeno: procesos estandarizados, incidentes: 0`,
-    () => `Mido: tablero semanal, contando también a quienes no respondieron`,
+    () => `Mido: tablero semanal, también con quienes no respondieron`,
     () => `Automatizo: agentes de IA sobre un proceso que ya funciona`
   ];
 
@@ -34,11 +34,11 @@
   function build() {
     const r = cv.getBoundingClientRect();
     W = r.width; H = r.height; if (!W || !H) return;
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, W < 520 ? 1.5 : 2);
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    S = W < 520 ? 15 : 19;
+    S = W < 520 ? 17 : 19;
     cols = Math.floor((W - S * 2) / S); rows = Math.floor((H - S * 2) / S);
     const N = cols * rows;
     const ox = (W - (cols - 1) * S) / 2, oy = (H - (rows - 1) * S) / 2;
@@ -207,7 +207,7 @@
   // interacción
   cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top, on: true }; });
   cv.addEventListener('pointerleave', () => { mouse.on = false; disc.style.setProperty('--mx', 0); disc.style.setProperty('--my', 0); });
-  if (!reduce) disc.addEventListener('pointermove', e => {
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) disc.addEventListener('pointermove', e => {
     const r = disc.getBoundingClientRect();
     disc.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
     disc.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
@@ -218,6 +218,20 @@
   new ResizeObserver(() => { build(); if (reduce) draw(performance.now()); }).observe(cv);
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) phaseStart = performance.now() - 200; });
+
+  // barra de contacto en teléfono: aparece al salir del hero, se va al llegar al cierre
+  const dock = document.querySelector('.dock');
+  const foot = document.querySelector('.footer');
+  if (dock && foot) {
+    let heroOut = false, footIn = false;
+    const sync = () => {
+      const show = heroOut && !footIn;
+      dock.dataset.show = show;
+      dock.inert = !show;
+    };
+    new IntersectionObserver(([en]) => { heroOut = !en.isIntersecting; sync(); }).observe(root);
+    new IntersectionObserver(([en]) => { footIn = en.isIntersecting; sync(); }).observe(foot);
+  }
 
   build();
   if (reduce) setPhase(1); else { setPhase(0); requestAnimationFrame(loop); }

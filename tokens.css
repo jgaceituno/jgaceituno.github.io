@@ -15,7 +15,7 @@
   --color-accent: rgb(235 89 41); --color-accent-text: rgb(178 58 18); --color-accent-ink: var(--color-ink); --color-accent-soft: rgb(253 220 204); --color-accent-soft-ink: var(--color-ink);
   --color-focus: rgb(178 58 18);
   --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
-  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+
   --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 20px 40px oklch(20% 0 0 / 0.16);
   --hx-o: var(--color-accent); --hx-o-ink: var(--color-accent-text); --hx-o-soft: var(--color-accent-soft); --hx-shadow: rgb(80 20 0 / 0.28); --hx-line: rgb(255 255 255 / 0.28);

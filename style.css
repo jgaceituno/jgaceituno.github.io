@@ -1,10 +1,12 @@
-/* Hallmark · shape: Long Document · genre: editorial · theme: Ink (deal 3/3, seed portafolio-profesional-una-gina-bc16·b29becdc·2026-12-03·r0) · job: hire · draw: cc480f
- * hero: Poster · nav: edge-aligned · footer: statement · imagery: none · signature: five differentiators as a ruled index, each one a line only this career can write · ink: paper
+/* Hallmark · shape: Long Document · genre: editorial · theme: Ink (deal 3/3, seed portafolio-profesional-una-gina-bc16·b29becdc·2026-12-03·r0) · job: hire · draw: cc480f · redesign: full (2026-12-10, phone-first, brand kept)
+ * hero: Stage · nav: edge-aligned · footer: statement · imagery: portrait · signature: the portrait that sorts chaos in four steps, the headline is the method · ink: paper · dock: contact bar under 40rem
  * axes: light/grotesk-sans/chromatic-orange · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the copy fits any B2B operations profile; led with what the CV does not say instead of repeating its figures */
-/* Hallmark · waive 71 · the h3 names one row of the values and cases lists, 24px padding above and below · row names in an index, not section heads */
-/* Hallmark · waive 22 · --color-ink, --color-ink-2 and --color-muted at chroma 0 · a notice board of casos and cifras printed as plain black perfil text */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, a long index on phones; cut to four rows, three cases and a compact list, fluid section gaps */
+/* Hallmark · waive 71 · the h3 names one row of the values and cases lists, padding above and below · row names in an index, not section heads */
+/* Hallmark · waive 22 · --color-ink, --color-ink-2 and --color-muted at chroma 0 · a notice board of casos printed as plain black text */
 /* Hallmark · waive 23 · one orange disc about 24% of the 1280x800 fold, no other accent fill beyond the primary button · el retrato naranjo es la firma del hero y el único relleno grande */
+/* Hallmark · waive F4 · .btn--mail and .btn--wa swap the one primary at 40rem, only one is filled at any width · WhatsApp lidera en teléfono, el mail en escritorio */
+/* Hallmark · reworded headings by the owner (2026-12-10, textos aprobados por Juan): "Lidero equipos que cumplen lo que prometen." to "Ordeno, mido y recién ahí automatizo."; "Tres historias con cifras" to "Tres casos, contados por dentro"; band to "Si automatizo un proceso desordenado…"; skills merged to four rows · dropped #contratarme ("Por qué sumarme a tu equipo") · repetía la sección de competencias */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -24,6 +26,15 @@
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn--quiet { background: var(--color-paper-2); color: var(--color-ink); border-color: var(--color-rule); }
 .btn--quiet:hover { background: var(--color-paper-3); border-color: var(--color-accent-text); color: var(--color-ink); }
+/* WhatsApp lidera en teléfono, el mail en escritorio */
+.btn--mail { background: var(--color-paper-2); color: var(--color-ink); border-color: var(--color-rule); }
+.btn--mail:hover { background: var(--color-paper-3); border-color: var(--color-accent-text); color: var(--color-ink); }
+@media (min-width: 40.01rem) {
+  .btn--wa { background: var(--color-paper-2); color: var(--color-ink); border-color: var(--color-rule); }
+  .btn--wa:hover { background: var(--color-paper-3); border-color: var(--color-accent-text); color: var(--color-ink); }
+  .btn--mail { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); order: -1; }
+  .btn--mail:hover { background: var(--color-accent-text); border-color: var(--color-accent-text); color: var(--color-paper); }
+}
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 
 
@@ -48,10 +59,9 @@
 .sec-lead { margin: calc(-1 * var(--space-sm)) 0 var(--space-lg); color: var(--color-ink-2); }
 
 .band { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); padding-block: var(--section-gap); }
-.band h2 { font-size: var(--text-display-s); max-width: 83%; }
-.band .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.band h2 { font-size: var(--text-display-s); max-width: 22ch; }
 
-.case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-3xl) var(--space-4xl); }
+.case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-2xl) var(--space-3xl); }
 .case h3 { grid-column: 1 / 4; font-size: var(--text-xl); }
 .cases { margin-bottom: var(--space-3xl); }
 .part { grid-column: span 4; min-width: 0; }
@@ -62,7 +72,7 @@ a:hover { text-decoration-color: var(--color-accent-text); }
 /* footer */
 .footer { border-top: var(--rule-hair) solid var(--color-ink); padding-block: var(--section-gap-l) var(--space-2xl); }
 .footer h2 { font-size: var(--text-display-s); max-width: 83%; }
-.colophon { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+.colophon { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); user-select: all; }
 
 /* narrow */
 @media (max-width: 60rem) {
@@ -75,12 +85,40 @@ a:hover { text-decoration-color: var(--color-accent-text); }
 }
 @media (max-width: 40rem) {
   .actions .btn { flex: 1 1 100%; justify-content: center; }
+  .actions .btn--mail, .actions .btn--quiet { flex: 1 1 0; }
+  .section > h2 { margin-bottom: var(--space-md); }
+  .skill, .value:not(.skill) { padding-block: var(--space-lg); }
+  .skill h3 { font-size: var(--text-xl); }
+  .skill > p, .value:not(.skill) > p { font-size: var(--text-md); line-height: 1.5; }
+  .case { padding-block: var(--space-lg) var(--space-xl); }
+  .cases { margin-bottom: 0; }
+  .case h3 { font-size: var(--text-lg); }
+  .taller .value { padding-block: var(--space-md); }
+  .taller h3 { font-size: var(--text-lg); }
+  .band { padding-block: var(--space-2xl); }
+  .band h2 { font-size: var(--text-2xl); }
+  .footer { padding-block: var(--space-3xl) calc(var(--space-3xl) + env(safe-area-inset-bottom)); }
+  .footer h2 { font-size: var(--text-2xl); max-width: none; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } }
+
+/* barra de contacto fija (solo teléfono, la muestra hero.js) */
+.dock { display: none; }
+@media (max-width: 40rem) {
+  .dock {
+    display: flex; gap: var(--space-xs);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky);
+    padding: var(--space-xs) var(--gutter) calc(var(--space-xs) + env(safe-area-inset-bottom));
+    background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule);
+    transform: translateY(110%); transition: transform var(--dur-long) var(--ease-out);
+  }
+  .dock[data-show="true"] { transform: none; }
+  .dock .btn { flex: 1 1 0; justify-content: center; min-height: 48px; }
+  .dock .btn--wa { flex-grow: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } .dock { transition: none; } }
 
 /* hero (retrato animado: diseño del usuario, ajustado por el barrido de Hallmark) */
 .hx{
-  --hx-mono: var(--font-outlier);
   display:grid; gap: var(--space-2xl);
   grid-template-columns: minmax(0, 1fr);
   align-items:center;
@@ -122,22 +160,20 @@ a:hover { text-decoration-color: var(--color-accent-text); }
   animation: hx-up 1.4s var(--ease-out) .55s both;
   filter: drop-shadow(0 18px 30px var(--hx-shadow)); }
 .hx-readout, .hx-steps{ max-width: min(560px, 60svh); margin-inline:auto; }
-.hx-readout{ font-family: var(--hx-mono); font-size: var(--text-sm);
+.hx-readout{ font-size: var(--text-sm);
   margin-top: var(--space-md); min-height: 1.5em; color: var(--color-ink-2); }
 .hx-steps{ display:grid; grid-template-columns: repeat(4,1fr); gap: var(--space-xs); margin-top: var(--space-sm); }
 .hx-step{
   --p: 0; white-space: nowrap;
   position:relative; text-align:left; cursor:pointer;
-  font: inherit; font-size: var(--text-sm); color: var(--color-muted);
+  font: inherit; font-size: var(--text-md); color: var(--color-muted);
   background: none; border:0; border-top: 2px solid var(--color-rule);
-  padding: var(--space-sm) 0 0; min-height: 44px;
+  padding: var(--space-sm) 0 0; min-height: 48px;
   transition: color var(--dur-short);
 }
-.hx-step b{ font-family: var(--hx-mono); font-weight:400; font-size: var(--text-xs); margin-right: var(--space-2xs); }
 .hx-step::before{ content:""; position:absolute; left:0; right:0; top:-2px; height:2px;
   background: var(--color-accent); transform: scaleX(var(--p)); transform-origin: left; }
 .hx-step[aria-pressed="true"]{ color: var(--color-ink); }
-.hx-step[aria-pressed="true"] b{ color: var(--color-accent-text); }
 .hx-step:hover{ color: var(--color-ink); }
 .hx-step:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
 
@@ -146,11 +182,15 @@ a:hover { text-decoration-color: var(--color-accent-text); }
 @keyframes hx-rise{ from{ transform: translateY(105%) rotate(4deg); } to{ transform:none; } }
 @keyframes hx-fade{ from{ opacity:0; transform: translateY(12px); } to{ opacity:1; transform:none; } }
 
-@media (max-width: 1100px){ .hx-step b{ display:block; } }
-@media (max-width: 959px){
-  .hx-step{ font-size: var(--text-xs); }
+@media (max-width: 40rem){
+  .hx{ gap: var(--space-xl); padding-block: var(--space-lg) 0; }
+  .hx-title{ font-size: clamp(2.5rem, 11vw, 3.25rem); }
+  .hx-disc, .hx-readout, .hx-steps{ max-width: min(78vw, 320px); }
+  .hx-steps{ gap: var(--space-2xs); }
+  .hx-step{ font-size: var(--text-sm); }
+  .hx-readout{ font-size: var(--text-xs); }
 }
-@media (max-width: 40rem){ .hx-actions .btn--quiet{ flex: 1 1 0; } }
+@media (hover: none){ .hx-canvas{ cursor: auto; } }
 @media (prefers-reduced-motion: reduce){
   .hx *, .hx *::before{ animation:none !important; }
 }
