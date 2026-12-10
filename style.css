@@ -62,7 +62,7 @@
 .band h2 { font-size: var(--text-display-s); max-width: 22ch; }
 
 .case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-2xl) var(--space-3xl); }
-.case h3 { grid-column: 1 / 4; font-size: var(--text-xl); }
+.case h3 { grid-column: 1 / -1; font-size: var(--text-xl); margin-bottom: var(--space-xs); }
 .cases { margin-bottom: var(--space-3xl); }
 .part { grid-column: span 4; min-width: 0; }
 .label { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-2xs); }
@@ -95,9 +95,6 @@ a:hover { text-decoration-color: var(--color-accent-text); }
   .value h3, .value > p { grid-column: 1 / -1; }
   .value { row-gap: var(--space-xs); }
   .case h3, .part { grid-column: 1 / -1; }
-}
-@media (min-width: 60.01rem) and (max-width: 80rem) {
-  .case h3 { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {
   .actions .btn { flex: 1 1 100%; justify-content: center; }
